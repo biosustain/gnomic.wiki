@@ -58,5 +58,5 @@ Consider these examples:
 
 # Terminology
 
-* _integrative mutation_: A mutation with a specified change on the genome. This includes non-integrated plasmids (e.g. `(p1)`), gene variants (e.g. `A+`), and markers (e.g. `+x::A+`).
+* _integrative mutation_: A mutation with a specified change on the genome. This includes non-integrated plasmids (e.g. `(p1)`), feature variants (e.g. `A+`), and markers (e.g. `+x::A+`).
 * _multiple insertion mutation_ and _multiple deletion mutation_: A mutation with the multiple flag (e.g. `++A` **[provisional]**, `--A` **[provisional]**, `A>>B`)
