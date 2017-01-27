@@ -24,9 +24,9 @@ Two inverse insertion and deletion mutations result in a return to the original 
 | -A       | +A       |        |
 | B>A      |        | B>A |
 | +B     | B>A      | A |
-| -B     | B>A      | B>A **[ambiguous; potentially invalid; needs review]** |
+| -B     | B>A      | 'B>A' or '' **[ambiguous; potentially invalid; needs review]** |
 | +B     | B>>A      | B>>A |
-| -B     | B>>A      | **[ambiguous; invalid; needs review]**  |
+| -B     | B>>A      | 'B>>A' or '' **[ambiguous; potentially invalid; needs review]**  |
 | -A       | ++A      | ++A **[provisional]** |
 | +A       | --A      | --A **[provisional]** |
 | --A       | +A      | +A |
