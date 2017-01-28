@@ -34,6 +34,57 @@ Two inverse insertion and deletion mutations result in a return to the original 
 | --A       | ++A      | ++A **[provisional]** |
 | ++A       | --A      | **[provisional]** |
 
+# Partial changes (DRAFT)
+
+Fusions and feature sets are compound elements of the genotype. Mutations are able to change these features partially.
+
+## Fusions
+
+Fusions can contain features, feature sets and implicit sub-fusions (e.g. A:B is a sub-fusion of A:B:C, but A:C is not). These sub-elements can be cut out from a fusion or replaced with another element.
+
+| Change 1 | Change 2 | Effect |
+|----------|----------|--------|
+| +A:B:C       |  -A:B        | +C     |
+| -A:B:C       |  +A:B        | -C     |
+| +A:B:C       |  -B        | +A:C     |
+| -A:B:C       |  +B        | -A:C     |
+| +A:{B C}       |   -{B C}      | +A     |
+| -A:{B C}       |   +{B C}      | -A     |
+| +A:B:C       |   B>D       | +A:D:C     |
+| +A:B:C       |   B>D:E       | +A:D:E:C     |
+| +A:B:C       |   B:C>D:E      | +A:D:E     |
+| +A:B:C       |   B:C>{D E}      | +A:{D E}     |
+
+## Feature sets
+
+Feature sets can contain features, fusions or implicit feature subsets (e.g. {A B} and {C A} are feature subsets of of {A B C}, but {A D} is not). These elements can cut out or replaced analogically to fusions, but:
+
+* one-element feature sets are not converted into single features
+* currently two or more element subsets cannot be modified
+
+| Change 1 | Change 2 | Effect |
+|----------|----------|--------|
+| +{A B C}       |  -B        | +{A C}    |
+| -{A B C}       |  +B        | -{A C}     |
+| +{A B}       |  -B        | +{A}    |
+| -{A B}       |  +B        | -{A}     |
+| +{A B:C}       |  -B:C        | +{A}    |
+| -{A B:C}       |  +B:C        | -{A}     |
+| +{A B}       |  B>C        | +{A C}    |
+| +{A B}       |  B>C:D        | +{A C:D}     |
+| +{A B:C}       |  B:C>D        | +{A D}     |
+
+## Cascading changes
+
+If a feature set contains a fusion and vice versa, the changes are also applied to that inner compound element.
+
+| Change 1 | Change 2 | Effect |
+|----------|----------|--------|
+| +{A B:C}       |  -B        | +{A C}    |
+| +{A B:C}       |  B>D:E        | +{A D:E:C}     |
+| +A:{B C}       |  C>D        | +A:{B D}     |
+| +A:{B C}       |  C>D:E        | +A:{B D:E}     |
+
 # Repeated integrative changes without locus (DRAFT)
 
 Repeated changes such as `+A, +A` or `-A -A` are ambiguous and may be invalid, raising an exception. **[needs review]**
