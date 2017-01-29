@@ -76,7 +76,7 @@ Feature sets can contain features, fusions or implicit feature subsets (e.g. {A 
 
 ## Cascading changes
 
-If a feature set contains a fusion and vice versa, the changes are also applied to that inner compound element.
+If a feature set contains a fusion or vice versa, the changes are also applied to that inner compound element.
 
 | Change 1 | Change 2 | Effect |
 |----------|----------|--------|
