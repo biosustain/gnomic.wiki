@@ -81,7 +81,6 @@ Feature sets can contain features, fusions or implicit feature subsets (e.g. {A 
 * defining feature sets as an unordered collection of elements. If such a definition would be used, the following operations would make sense: +{A B C} -{A B} is +{C}; +{A B C} -{C A} is +{B}. 
 * distinguishing between -A and -{A} operations
 * feature set in a feature set issue: +{A B} B>C:{D E} = ?. How to resolve? {A C:{D E}} is not allowed by grammar currently.
-* cle
 
 ## Cascading changes
 
