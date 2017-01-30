@@ -57,10 +57,7 @@ Fusions can contain features, feature sets and implicit sub-fusions (e.g. A:B is
 
 ## Feature sets
 
-Feature sets can contain features, fusions or implicit feature subsets (e.g. {A B} and {C A} are feature subsets of of {A B C}, but {A D} is not). These elements can cut out or replaced analogically to fusions, but:
-
-* one-element feature sets are not converted into single features
-* currently two or more element subsets cannot be modified
+Feature sets can contain features, fusions or implicit feature subsets (e.g. {A B} and {B C} are feature subsets of of {A B C}, but {A D} or {A C} is not). Currently, elements in a feature set are assumed to be ordered (**[provisional]**). One-element feature sets are not converted into single features as opposed to fusions.
 
 | Change 1 | Change 2 | Effect |
 |----------|----------|--------|
@@ -68,11 +65,23 @@ Feature sets can contain features, fusions or implicit feature subsets (e.g. {A 
 | -{A B C}       |  +B        | -{A C}     |
 | +{A B}       |  -B        | +{A}    |
 | -{A B}       |  +B        | -{A}     |
+| +{A B C}       |  -{A B}        | +{C}   **[provisional]** |
+| -{A B C}       |  +{A B}        | -{C}  **[provisional]**   |
+| +{A B C}       |  -{B}        | +{A C}   **[provisional]** |
+| -{A B C}       |  +{B}        | -{A C}  **[provisional]**   |
 | +{A B:C}       |  -B:C        | +{A}    |
 | -{A B:C}       |  +B:C        | -{A}     |
 | +{A B}       |  B>C        | +{A C}    |
 | +{A B}       |  B>C:D        | +{A C:D}     |
 | +{A B:C}       |  B:C>D        | +{A D}     |
+| +{A B}       |  B>{C D}        | +{A C D}  **[provisional]**   |
+| +{A B C}       |  {B C}>{D E}        | +{A D E}  **[provisional]**   |
+
+### **Consider**:
+* defining feature sets as an unordered collection of elements. If such a definition would be used, the following operations would make sense: +{A B C} -{A B} is +{C}; +{A B C} -{C A} is +{B}. 
+* distinguishing between -A and -{A} operations
+* feature set in a feature set issue: +{A B} B>C:{D E} = ?. How to resolve? {A C:{D E}} is not allowed by grammar currently.
+* cle
 
 ## Cascading changes
 
@@ -84,6 +93,7 @@ If a feature set contains a fusion or vice versa, the changes are also applied t
 | +{A B:C}       |  B>D:E        | +{A D:E:C}     |
 | +A:{B C}       |  C>D        | +A:{B D}     |
 | +A:{B C}       |  C>D:E        | +A:{B D:E}     |
+| +A:{B}:C       |  -B        | +A:{}:D **[provisional]**     |
 
 # Repeated integrative changes without locus (DRAFT)
 
