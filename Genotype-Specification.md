@@ -107,7 +107,7 @@ A locus acts as a namespace controlling interactions between mutations.
 Consider these examples:
 
 * `A>B B>C`: The loci of the two mutations in this genotype are identical as they are both `None`. Therefore, both mutations are allowed to interact with each other and the final genotype becomes `A>C`. **[potentially ambiguous; needs review]**
-* `A>B B>>C`: The loci of the two mutations in this genotype are identical as they are both `None`. Therefore, both mutations are allowed to interact with each other. As the second mutation is a multiple insertion mutation, it is also applied on its own. The final genotype becomes `A>C A>>C`. **[potentially ambiguous; needs review]**
+* `A>B B>>C`: The loci of the two mutations in this genotype are identical as they are both `None`. Therefore, both mutations are allowed to interact with each other. As the second mutation is a multiple insertion mutation, it is also applied on its own. The final genotype becomes `A>C B>>C`. **[potentially ambiguous; needs review]**
 * `A@locus-1>B B@locus-2>C`: Since the loci of the two mutations are different, they are not allowed to interact with each other and the final genotype is `A@locus-1>B B@locus-2>C`.
 * `A@>B B@locus-2>C`: Since the loci of the two mutations are different (`None` and `'locus-2'`), they are not allowed to interact with each other and the final genotype is `A@>B B@locus-2>C`.
 
